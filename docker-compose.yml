@@ -1,0 +1,7 @@
+services:
+  compilador_php:
+    container_name: compilador_php
+    image: edilsonss123/php:8.2
+    volumes:
+      - ./app:/var/www/apps/
+    command: tail -f /dev/null

@@ -1,0 +1,12 @@
+a = 10; // esta é a primeira variável
+b = 20;
+
+_c1 = a + b -20 * 10.5 - 0x1D + 0b1111101001;
+/*aqui é um comentario*/
+/*gsdfgdfg*/
+if(_c1 > 0) {
+    echo 'opa';
+    echo 'opa\'';
+    echo "opa";
+    echo "opa\"";
+}
