@@ -36,8 +36,8 @@ enum TokenType: string
     // =========================
     // Operadores lógicos
     // =========================
-    case AND = 'AND'; // &&
-    case OR  = 'OR';  // ||
+    case AND = 'AND'; // && ou AND
+    case OR  = 'OR';  // || ou OR
     case NOT = 'NOT'; // \!
 
     // =========================
@@ -57,10 +57,13 @@ enum TokenType: string
     case ELSE   = 'ELSE';
     case WHILE  = 'WHILE';
     case FOR    = 'FOR';
+    case FOREACH = 'FOREACH';
     case RETURN = 'RETURN';
     case TRUE   = 'TRUE';
     case FALSE  = 'FALSE';
     case NULL   = 'NULL';
+    case INITIAL   = 'INITIAL';
+    case FINISH   = 'FINISH';
 
     // =========================
     // Controle

@@ -1,10 +1,11 @@
+initial
 a = 10; // esta é a primeira variável
 b = 20;
 
 _c1 = a + b -20 * 10.5 - 0x1D + 0b1111101001;
 /*aqui é um comentario*/
 /*gsdfgdfg*/
-if(_c1 > 0) {
+if(_c1 > 0 and 1 && 2 == (4-2)) {
     echo 'opa cdfdf';
     echo 'opa\'';
     echo "opa
@@ -12,3 +13,4 @@ if(_c1 > 0) {
     sdfdf";
     echo "opa\"";
 }
+finish

@@ -18,6 +18,10 @@ final class IdentifierReader implements IReader
         'true'   => TokenType::TRUE,
         'false'  => TokenType::FALSE,
         'null'   => TokenType::NULL,
+        'initial'=> TokenType::INITIAL,
+        'finish' => TokenType::FINISH,
+        'and' => TokenType::AND,
+        'or'  => TokenType::OR,
     ];
 
     public function canRead(IStream $stream): bool
@@ -51,7 +55,8 @@ final class IdentifierReader implements IReader
             $stream->advance();
         }
 
-        $type = self::KEYWORDS[$value] ?? TokenType::IDENTIFIER;
+        $normalized = strtolower($value);
+        $type = self::KEYWORDS[$normalized] ?? TokenType::IDENTIFIER;
         return new Token($type, $value, $startLine, $startColumn);
     }
 }

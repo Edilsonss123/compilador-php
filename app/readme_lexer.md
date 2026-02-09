@@ -169,9 +169,7 @@ Usada para **erros de programação**:
 ---
 
 ## Próximos Passos Possíveis
-* Integração com Parser
 * Testes automatizados para o lexer
-* Modo de recovery para continuar após erros
 
 ---
 
