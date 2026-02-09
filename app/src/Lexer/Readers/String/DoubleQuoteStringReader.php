@@ -7,4 +7,8 @@ final class DoubleQuoteStringReader extends AbstractStringReader
     {
         parent::__construct('"');
     }
+    protected function allowNewline(): bool {
+        return true;
+    }
+
 }

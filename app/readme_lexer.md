@@ -169,7 +169,6 @@ Usada para **erros de programação**:
 ---
 
 ## Próximos Passos Possíveis
-* Suporte a strings multilinha (opcional)
 * Integração com Parser
 * Testes automatizados para o lexer
 * Modo de recovery para continuar após erros
