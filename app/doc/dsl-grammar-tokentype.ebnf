@@ -1,0 +1,66 @@
+(* DSL Grammar - versão orientada a TokenType *)
+
+Program             = INITIAL , { Statement } , FINISH , EOF ;
+
+Statement           = Block
+                    | IfStatement
+                    | WhileStatement
+                    | ForStatement
+                    | ReturnStatement
+                    | FunctionDeclaration
+                    | ClassDeclaration
+                    | EchoStatement
+                    | ExpressionStatement ;
+
+Block               = LBRACE , { Statement } , RBRACE ;
+
+IfStatement         = IF , LPAREN , Expression , RPAREN , Statement ,
+                      [ ELSE , Statement ] ;
+
+WhileStatement      = WHILE , LPAREN , Expression , RPAREN , Statement ;
+
+ForStatement        = FOR , LPAREN ,
+                      [ Expression ] , SEMICOLON ,
+                      [ Expression ] , SEMICOLON ,
+                      [ Expression ] , RPAREN ,
+                      Statement ;
+
+ReturnStatement     = RETURN , [ Expression ] , SEMICOLON ;
+
+FunctionDeclaration = T_FUNCTION , IDENTIFIER , LPAREN , [ Parameters ] , RPAREN , Block ;
+Parameters          = IDENTIFIER , { COMMA , IDENTIFIER } ;
+
+ClassDeclaration    = T_CLASS , IDENTIFIER , Block ;
+
+EchoStatement       = ECHO , Expression , SEMICOLON ;
+
+ExpressionStatement = Expression , SEMICOLON ;
+
+Expression          = Assignment ;
+Assignment          = IDENTIFIER , ASSIGN , Assignment
+                    | LogicOr ;
+
+LogicOr             = LogicAnd , { OR , LogicAnd } ;
+LogicAnd            = Equality , { AND , Equality } ;
+Equality            = Comparison , { ( EQUALS | NOT_EQUALS ) , Comparison } ;
+Comparison          = Term , { ( GREATER | GREATER_EQUALS | LESS | LESS_EQUALS ) , Term } ;
+Term                = Factor , { ( PLUS | MINUS ) , Factor } ;
+Factor              = Unary , { ( STAR | SLASH | MOD ) , Unary } ;
+Unary               = ( NOT | MINUS ) , Unary
+                    | Call ;
+
+Call                = Primary , { LPAREN , [ Arguments ] , RPAREN } ;
+Arguments           = Expression , { COMMA , Expression } ;
+
+Primary             = NUMBER
+                    | STRING
+                    | IDENTIFIER
+                    | TRUE
+                    | FALSE
+                    | NULL
+                    | LPAREN , Expression , RPAREN ;
+
+(* AST mapping constraints *)
+(* Program = Program(initial: InitialStmt, statements: Statement[], finish: FinishStmt) *)
+(* INITIAL/FINISH are boundary markers and are not part of { Statement } *)
+(* EchoStatement maps to EchoStmt, not ExpressionStmt *)

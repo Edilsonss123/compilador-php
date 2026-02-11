@@ -2,26 +2,27 @@
 namespace Compilador\Lexer\Readers\Symbol;
 
 use Compilador\Lexer\Input\IStream;
-use Compilador\Lexer\LexerInternalException;
-use Compilador\Lexer\Readers\IReader;
-use Compilador\Lexer\Readers\IReaderChain;
-use Compilador\Lexer\Token;
+use Compilador\Lexer\Readers\AbstractReaderChain;
 use Compilador\Lexer\TokenType;
 
-final class SymbolReaderChain implements IReaderChain
+final class SymbolReaderChain extends AbstractReaderChain
 {
     public const SYMBOLS = [
         '+' => TokenType::PLUS,
         '-' => TokenType::MINUS,
         '*' => TokenType::STAR,
         '/' => TokenType::SLASH,
+        '%' => TokenType::MOD,
         '=' => TokenType::ASSIGN,
+        '!' => TokenType::NOT,
         '<' => TokenType::LESS,
         '>' => TokenType::GREATER,
         '(' => TokenType::LPAREN,
         ')' => TokenType::RPAREN,
         '{' => TokenType::LBRACE,
         '}' => TokenType::RBRACE,
+        '[' => TokenType::LBRACKET,
+        ']' => TokenType::RBRACKET,
         ';' => TokenType::SEMICOLON,
         ',' => TokenType::COMMA,
     ];
@@ -34,26 +35,14 @@ final class SymbolReaderChain implements IReaderChain
         '&&' => TokenType::AND,
         '||' => TokenType::OR,
     ];
+    protected const INTERNAL_ERROR_MESSAGE = 'Nenhum Reader de símbolo conseguiu processar a entrada';
 
-    /** @var IReader[] */
-    private array $readers = [];
-
-    public function __construct()
+    protected function buildReaders(): array
     {
-        $readers = [
+        return [
             new CompoundSymbolReader(self::COMPOUND_SYMBOLS),
             new SingleSymbolReader(self::SYMBOLS),
         ];
-
-        foreach ($readers as $reader) {
-            if (!$reader instanceof IReader) {
-                throw new \InvalidArgumentException(
-                    'Todos os readers devem implementar IReader: ' . $reader
-                );
-            }
-        }
-
-        $this->readers = $readers;
     }
 
     public function valid(IStream $stream): bool
@@ -69,30 +58,5 @@ final class SymbolReaderChain implements IReaderChain
 
         $twoChar = $char . ($stream->peek() ?? '');
         return isset(self::COMPOUND_SYMBOLS[$twoChar]);
-    }
-
-    public function tryRead(IStream $stream): ?Token
-    {
-        foreach ($this->readers as $reader) {
-            if ($reader->canRead($stream)) {
-                return $reader->read($stream);
-            }
-        }
-
-        return null;
-    }
-
-    public function read(IStream $stream): Token
-    {
-        $token = $this->tryRead($stream);
-        if ($token) {
-            return $token;
-        }
-
-        throw new LexerInternalException(
-            'Nenhum Reader de símbolo conseguiu processar a entrada',
-            $stream->getLine(),
-            $stream->getColumn()
-        );
     }
 }

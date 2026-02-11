@@ -35,9 +35,9 @@ Símbolos compostos reconhecidos:
 | `<=`    | LESS_EQUALS     |
 | `>=`    | GREATER_EQUALS  |
 | `&&`    | AND             |
-| `AND`   | AND             |
+| `AND`/`and`   | AND       |
 | `||`    | OR              |
-| `OR`    | OR              |
+| `OR`/`or`    | OR         |
 
 ---
 
@@ -51,6 +51,7 @@ O lexer reconhece as seguintes palavras-chave (case-insensitive):
 | `else`  | ELSE      |
 | `while` | WHILE     |
 | `for`   | FOR       |
+| `foreach` | FOREACH |
 | `return`| RETURN    |
 | `true`  | TRUE      |
 | `false` | FALSE     |

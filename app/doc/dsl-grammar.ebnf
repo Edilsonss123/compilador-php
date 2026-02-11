@@ -1,0 +1,74 @@
+(* DSL Grammar - Oficial (pseudo-EBNF) *)
+
+Program             = InitialMarker , { Statement } , FinishMarker , EOF ;
+
+InitialMarker       = "initial" ;
+FinishMarker        = "finish" ;
+
+Statement           = Block
+                    | IfStatement
+                    | WhileStatement
+                    | ForStatement
+                    | ReturnStatement
+                    | FunctionDeclaration
+                    | ClassDeclaration
+                    | EchoStatement
+                    | ExpressionStatement ;
+
+Block               = "{" , { Statement } , "}" ;
+
+IfStatement         = "if" , "(" , Expression , ")" , Statement ,
+                      [ "else" , Statement ] ;
+
+WhileStatement      = "while" , "(" , Expression , ")" , Statement ;
+
+ForStatement        = "for" , "(" ,
+                      [ Expression ] , ";" ,
+                      [ Expression ] , ";" ,
+                      [ Expression ] , ")" ,
+                      Statement ;
+
+ReturnStatement     = "return" , [ Expression ] , ";" ;
+
+FunctionDeclaration = "function" , Identifier , "(" , [ Parameters ] , ")" , Block ;
+Parameters          = Identifier , { "," , Identifier } ;
+
+ClassDeclaration    = "class" , Identifier , Block ;
+
+EchoStatement       = "echo" , Expression , ";" ;
+
+ExpressionStatement = Expression , ";" ;
+
+Expression          = Assignment ;
+Assignment          = Identifier , "=" , Assignment
+                    | LogicOr ;
+
+LogicOr             = LogicAnd , { ( "or" | "||" ) , LogicAnd } ;
+LogicAnd            = Equality , { ( "and" | "&&" ) , Equality } ;
+Equality            = Comparison , { ( "==" | "!=" ) , Comparison } ;
+Comparison          = Term , { ( ">" | ">=" | "<" | "<=" ) , Term } ;
+Term                = Factor , { ( "+" | "-" ) , Factor } ;
+Factor              = Unary , { ( "*" | "/" | "%" ) , Unary } ;
+Unary               = ( "!" | "-" ) , Unary
+                    | Call ;
+
+Call                = Primary , { "(" , [ Arguments ] , ")" } ;
+Arguments           = Expression , { "," , Expression } ;
+
+Primary             = Number
+                    | String
+                    | Identifier
+                    | "true"
+                    | "false"
+                    | "null"
+                    | "(" , Expression , ")" ;
+
+Identifier          = IDENTIFIER ;
+Number              = NUMBER ;
+String              = STRING ;
+EOF                 = end-of-file token ;
+
+(* AST mapping constraints *)
+(* Program = Program(initial: InitialStmt, statements: Statement[], finish: FinishStmt) *)
+(* InitialMarker/FinishMarker are boundary markers and are not part of { Statement } *)
+(* EchoStatement maps to EchoStmt, not ExpressionStmt *)

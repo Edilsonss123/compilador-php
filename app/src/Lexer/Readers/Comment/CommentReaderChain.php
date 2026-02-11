@@ -7,6 +7,8 @@ use Compilador\Lexer\Readers\Skip\ISkipReader;
 
 final class CommentReaderChain implements ISkipReader
 {
+    private const INTERNAL_ERROR_MESSAGE = 'Nenhum Reader de comentário conseguiu processar a entrada';
+
     /** @var ICommentReader[] */
     private array $readers = [];
 
@@ -54,7 +56,7 @@ final class CommentReaderChain implements ISkipReader
         }
 
         throw new LexerInternalException(
-            'Nenhum Reader de comentário conseguiu processar a entrada',
+            self::INTERNAL_ERROR_MESSAGE,
             $stream->getLine(),
             $stream->getColumn()
         );

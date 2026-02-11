@@ -2,12 +2,39 @@
 namespace Compilador\Lexer\Readers;
 
 use Compilador\Lexer\Input\IStream;
+use Compilador\Lexer\Readers\Identifier\IdentifierReaderChain;
+use Compilador\Lexer\Readers\Keyword\KeywordReaderChain;
+use Compilador\Lexer\Readers\Number\NumberReaderChain;
+use Compilador\Lexer\Readers\String\StringReaderChain;
+use Compilador\Lexer\Readers\Symbol\SymbolReaderChain;
 use Compilador\Lexer\Token;
 
 final class ReaderChain
 {
     /** @var IReaderChain[] */
     private array $readers = [];
+
+    /**
+     * @param IReaderChain[]|null $readers
+     */
+    public function __construct(?array $readers = null)
+    {
+        $this->readers = $readers ?? $this->buildReaders();
+    }
+
+    /**
+     * @return IReaderChain[]
+     */
+    private function buildReaders(): array
+    {
+        return [
+            new NumberReaderChain,
+            new StringReaderChain,
+            new SymbolReaderChain,
+            new KeywordReaderChain,
+            new IdentifierReaderChain,
+        ];
+    }
 
     /**
      * Adiciona um reader à cadeia

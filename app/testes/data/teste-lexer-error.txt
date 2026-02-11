@@ -3,5 +3,6 @@ b = 20;
 
 _c1 = a + b -20 * 10.5 - 0x1D + 0b1111101001;
 /*aqui é um comentario*/
-/*gsdfgdfg
+/*gsdfgdfg*/
 if(_c1 > 0
+//s

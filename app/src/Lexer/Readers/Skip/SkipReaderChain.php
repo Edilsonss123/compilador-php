@@ -3,6 +3,7 @@ namespace Compilador\Lexer\Readers\Skip;
 
 use Compilador\Lexer\Input\IStream;
 use Compilador\Lexer\LexerInternalException;
+use Compilador\Lexer\Readers\Comment\CommentReaderChain;
 
 final class SkipReaderChain
 {
@@ -10,13 +11,30 @@ final class SkipReaderChain
     private array $readers = [];
 
     /**
-     * @param ISkipReader[] $readers
+     * @param ISkipReader[]|null $readers
      */
-    public function __construct(array $readers = [])
+    public function __construct(?array $readers = null)
     {
-        foreach ($readers as $reader) {
-            $this->add($reader);
+        $this->readers = $readers ?? $this->buildReaders();
+
+        foreach ($this->readers as $reader) {
+            if (!$reader instanceof ISkipReader) {
+                throw new \InvalidArgumentException(
+                    'Todos os readers devem implementar ISkipReader: ' . get_debug_type($reader)
+                );
+            }
         }
+    }
+
+    /**
+     * @return ISkipReader[]
+     */
+    private function buildReaders(): array
+    {
+        return [
+            new WhitespaceSkipReader,
+            new CommentReaderChain,
+        ];
     }
 
     public function add(ISkipReader $reader): void

@@ -17,6 +17,7 @@ enum TokenType: string
     case MINUS  = 'MINUS';   // -
     case STAR   = 'STAR';    // *
     case SLASH  = 'SLASH';   // /
+    case MOD    = 'MOD';     // %
 
     // =========================
     // Operadores de atribuição
@@ -49,6 +50,8 @@ enum TokenType: string
     case RBRACE    = 'RBRACE';    // }
     case COMMA     = 'COMMA';     // ,
     case SEMICOLON = 'SEMICOLON'; // ;
+    case LBRACKET  = 'LBRACKET';  // [
+    case RBRACKET  = 'RBRACKET';  // ]
 
     // =========================
     // Palavras-chave (keywords)
@@ -59,11 +62,14 @@ enum TokenType: string
     case FOR    = 'FOR';
     case FOREACH = 'FOREACH';
     case RETURN = 'RETURN';
+    case ECHO   = 'ECHO';
     case TRUE   = 'TRUE';
     case FALSE  = 'FALSE';
     case NULL   = 'NULL';
-    case INITIAL   = 'INITIAL';
-    case FINISH   = 'FINISH';
+    case INITIAL = 'INITIAL';
+    case FINISH  = 'FINISH';
+    case T_FUNCTION = 'FUNCTION';
+    case T_CLASS    = 'CLASS';
 
     // =========================
     // Controle

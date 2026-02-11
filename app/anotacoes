@@ -1,1 +1,15 @@
 LexerError.php -> evoluir para um Result<Tokens, Errors>.
+
+Primary e parênteses ✅ (feito)
+
+Unários
+
+Binários e precedência
+
+Chamadas de função / grouping avançado
+
+Blocos / sequências de statements
+
+Controle de fluxo
+
+Declarações de função e classe

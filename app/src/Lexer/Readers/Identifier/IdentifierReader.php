@@ -9,21 +9,6 @@ use Compilador\Lexer\TokenType;
 
 final class IdentifierReader implements IReader
 {
-    private const KEYWORDS = [
-        'if'     => TokenType::IF,
-        'else'   => TokenType::ELSE,
-        'while'  => TokenType::WHILE,
-        'for'    => TokenType::FOR,
-        'return' => TokenType::RETURN,
-        'true'   => TokenType::TRUE,
-        'false'  => TokenType::FALSE,
-        'null'   => TokenType::NULL,
-        'initial'=> TokenType::INITIAL,
-        'finish' => TokenType::FINISH,
-        'and' => TokenType::AND,
-        'or'  => TokenType::OR,
-    ];
-
     public function canRead(IStream $stream): bool
     {
         $char = $stream->current();
@@ -45,9 +30,8 @@ final class IdentifierReader implements IReader
             );
         }
 
-        while (true) {
-            $char = $stream->current();
-            if ($char === null || (!ctype_alnum($char) && $char !== '_')) {
+        while (($char = $stream->current()) !== null) {
+            if (!ctype_alnum($char) && $char !== '_') {
                 break;
             }
 
@@ -55,8 +39,6 @@ final class IdentifierReader implements IReader
             $stream->advance();
         }
 
-        $normalized = strtolower($value);
-        $type = self::KEYWORDS[$normalized] ?? TokenType::IDENTIFIER;
-        return new Token($type, $value, $startLine, $startColumn);
+        return new Token(TokenType::IDENTIFIER, $value, $startLine, $startColumn);
     }
 }
